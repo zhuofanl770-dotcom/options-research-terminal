@@ -1,4 +1,4 @@
-# optionsresearch
+# Options Research Terminal
 
 [中文说明](README.zh-CN.md)
 
@@ -30,8 +30,8 @@ Yahoo     IV, Greeks    and bucket     straddles,
 Requires Python 3.11 or newer. Nothing else: no API keys, accounts or compilers.
 
 ```bash
-git clone https://github.com/zhuofanl770-dotcom/optionsresearch.git
-cd optionsresearch
+git clone https://github.com/zhuofanl770-dotcom/options-research-terminal.git
+cd options-research-terminal
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install .                  # add Yahoo Finance support with: pip install ".[yfinance]"
@@ -44,7 +44,7 @@ With [uv](https://docs.astral.sh/uv/), run `uv sync --no-dev` (or `uv sync --no-
 The repository ships a synthetic chain for a made-up ticker, `DEMO`, so you can try the whole pipeline offline:
 
 ```bash
-optionsresearch run --chain-csv examples/sample_chain.csv
+options-research-terminal run --chain-csv examples/sample_chain.csv
 ```
 
 Results go to `data/`, `reports/` and `visuals/`, which are git-ignored. Open `visuals/sample_chain_analyzed_dashboard.html` in a browser.
@@ -52,9 +52,9 @@ Results go to `data/`, `reports/` and `visuals/`, which are git-ignored. Open `v
 ## Live data
 
 ```bash
-optionsresearch run SPY --min-dte 7 --max-dte 60 --min-oi 10   # Cboe, the default source
-optionsresearch run SPX                                         # indices work too
-optionsresearch run AAPL --provider yfinance                    # Yahoo Finance
+options-research-terminal run SPY --min-dte 7 --max-dte 60 --min-oi 10   # Cboe, the default source
+options-research-terminal run SPX                                         # indices work too
+options-research-terminal run AAPL --provider yfinance                    # Yahoo Finance
 ```
 
 | `--provider` | Needs | Requests per symbol | Notes |
@@ -86,7 +86,7 @@ Set `--risk-free-rate` and `--dividend-yield` to suit the underlying. The defaul
 | `report ANALYZED_CSV` | Analyzed chain | `reports/<name>_report.md` |
 | `dashboard ANALYZED_CSV` | Analyzed chain, optionally `--structures-csv` | `visuals/<name>_dashboard.html` |
 
-Run `optionsresearch <command> --help` to see every option. You can also call the library from Python: `enrich_chain`, `score_chain`, `analyze_structures`, `build_report` and `build_dashboard` all work on pandas DataFrames.
+Run `options-research-terminal <command> --help` to see every option. You can also call the library from Python: `enrich_chain`, `score_chain`, `analyze_structures`, `build_report` and `build_dashboard` all work on pandas DataFrames.
 
 ## How the numbers are computed
 

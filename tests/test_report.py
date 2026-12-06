@@ -4,8 +4,8 @@ from datetime import datetime
 
 import pandas as pd
 
-from optionsresearch.report import STRUCTURE_ORDER, build_report, markdown_table
-from optionsresearch.structures import StructureFilters, analyze_structures
+from options_research_terminal.report import STRUCTURE_ORDER, build_report, markdown_table
+from options_research_terminal.structures import StructureFilters, analyze_structures
 
 
 def test_report_sections_and_source(scored_sample):

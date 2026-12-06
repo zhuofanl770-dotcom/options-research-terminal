@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from optionsresearch.liquidity import filter_liquid, score_chain
+from options_research_terminal.liquidity import filter_liquid, score_chain
 
 
 def quote(symbol: str, bid: float, ask: float, oi: int = 1000, volume: int = 100) -> dict:

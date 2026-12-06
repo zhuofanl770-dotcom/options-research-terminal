@@ -12,8 +12,8 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from optionsresearch._utils import to_float
-from optionsresearch.liquidity import filter_liquid, score_chain
+from options_research_terminal._utils import to_float
+from options_research_terminal.liquidity import filter_liquid, score_chain
 
 
 @dataclass(frozen=True)

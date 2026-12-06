@@ -9,8 +9,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from optionsresearch._utils import to_float
-from optionsresearch.liquidity import score_chain
+from options_research_terminal._utils import to_float
+from options_research_terminal.liquidity import score_chain
 
 DEFAULT_FOCUS_TYPES = ["call_debit_spread", "put_credit_spread", "long_straddle", "long_strangle"]
 

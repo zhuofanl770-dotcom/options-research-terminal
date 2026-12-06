@@ -1,9 +1,9 @@
 """Generate examples/sample_chain.csv: a synthetic option chain for the made-up ticker DEMO.
 
 Prices come from Black-Scholes-Merton with a volatility smile, so the file has the same
-columns as a chain from ``optionsresearch fetch --provider yfinance`` but contains no real
-market data. The output is
-deterministic; rerun this script after changing it to refresh the example.
+columns as a chain from ``options-research-terminal fetch --provider yfinance`` but contains
+no real market data. The output is deterministic; rerun this script after changing it to
+refresh the example.
 
     python scripts/make_sample_chain.py
 """

@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from optionsresearch.dashboard import build_dashboard, parse_legs, structure_payoff
-from optionsresearch.structures import analyze_structures
+from options_research_terminal.dashboard import build_dashboard, parse_legs, structure_payoff
+from options_research_terminal.structures import analyze_structures
 
 
 def test_parse_legs():

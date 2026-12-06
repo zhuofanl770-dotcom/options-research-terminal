@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from optionsresearch._utils import to_float
+from options_research_terminal._utils import to_float
 
 
 def _clip01(value: float) -> float:

@@ -3,8 +3,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from optionsresearch import __version__, cli, fetch
-from optionsresearch.fetch import FetchError
+from options_research_terminal import __version__, cli, fetch
+from options_research_terminal.fetch import FetchError
 
 
 def test_version(capsys):

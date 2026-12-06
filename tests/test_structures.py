@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from conftest import contract
 
-from optionsresearch.structures import StructureFilters, analyze_structures
+from options_research_terminal.structures import StructureFilters, analyze_structures
 
 
 @pytest.fixture

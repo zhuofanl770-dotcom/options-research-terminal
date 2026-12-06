@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from optionsresearch.chain import enrich_chain
-from optionsresearch.liquidity import score_chain
+from options_research_terminal.chain import enrich_chain
+from options_research_terminal.liquidity import score_chain
 
 SAMPLE_CHAIN = Path(__file__).resolve().parent.parent / "examples" / "sample_chain.csv"
 

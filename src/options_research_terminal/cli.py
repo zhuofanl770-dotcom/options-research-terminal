@@ -1,4 +1,4 @@
-"""Command-line interface: ``optionsresearch <command> ...``."""
+"""Command-line interface: ``options-research-terminal <command> ...``."""
 
 from __future__ import annotations
 
@@ -8,14 +8,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from optionsresearch import __version__
-from optionsresearch import fetch as fetch_module
-from optionsresearch.chain import DEFAULT_DIVIDEND_YIELD, DEFAULT_RISK_FREE_RATE, enrich_chain
-from optionsresearch.dashboard import DEFAULT_FOCUS_TYPES, build_dashboard
-from optionsresearch.fetch import DEFAULT_PROVIDER, DEFAULT_TIMEOUT, PROVIDERS, FetchError
-from optionsresearch.liquidity import score_chain
-from optionsresearch.report import build_report
-from optionsresearch.structures import StructureFilters, analyze_structures
+from options_research_terminal import __version__
+from options_research_terminal import fetch as fetch_module
+from options_research_terminal.chain import DEFAULT_DIVIDEND_YIELD, DEFAULT_RISK_FREE_RATE, enrich_chain
+from options_research_terminal.dashboard import DEFAULT_FOCUS_TYPES, build_dashboard
+from options_research_terminal.fetch import DEFAULT_PROVIDER, DEFAULT_TIMEOUT, PROVIDERS, FetchError
+from options_research_terminal.liquidity import score_chain
+from options_research_terminal.report import build_report
+from options_research_terminal.structures import StructureFilters, analyze_structures
 
 ANALYZE_PREVIEW = [
     "contract_symbol",
@@ -330,7 +330,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="optionsresearch",
+        prog="options-research-terminal",
         description="Option-chain research: IV and Greeks, liquidity, candidate structures, reports and dashboards.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

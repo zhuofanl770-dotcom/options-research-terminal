@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 from vollib.black_scholes_merton import black_scholes_merton
 
-from optionsresearch.chain import enrich_chain, market_mid, option_flag
+from options_research_terminal.chain import enrich_chain, market_mid, option_flag
 
 
 def raw(**overrides) -> dict:

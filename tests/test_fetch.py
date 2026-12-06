@@ -12,8 +12,8 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from optionsresearch import fetch
-from optionsresearch.fetch import CBOE_COLUMNS, YFINANCE_COLUMNS, FetchError
+from options_research_terminal import fetch
+from options_research_terminal.fetch import CBOE_COLUMNS, YFINANCE_COLUMNS, FetchError
 
 TODAY = date(2027, 1, 4)
 
@@ -367,7 +367,7 @@ def test_fetch_yfinance_network_error_is_explained(fake_yfinance):
 
 def test_fetch_yfinance_without_the_package(monkeypatch):
     monkeypatch.setitem(sys.modules, "yfinance", None)  # makes `import yfinance` raise ImportError
-    with pytest.raises(FetchError, match=r"optionsresearch\[yfinance\]"):
+    with pytest.raises(FetchError, match="pip install yfinance"):
         fetch.fetch_yfinance("AAPL")
 
 

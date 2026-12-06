@@ -6,7 +6,7 @@ Two sources are built in:
   listed contract with quotes, open interest, volume, IV and Greeks. It uses only the
   Python standard library.
 * ``yfinance`` reads Yahoo Finance through the optional ``yfinance`` package
-  (``pip install "optionsresearch[yfinance]"``), one request per expiration.
+  (``pip install yfinance``, or the ``yfinance`` extra of this package), one request per expiration.
 
 Both use the usual proxy settings (``HTTPS_PROXY``/``HTTP_PROXY``, and the system proxy on
 Windows and macOS), or an explicit ``proxy``. Quotes are delayed, and market data you
@@ -29,7 +29,7 @@ from typing import Any
 
 import pandas as pd
 
-from optionsresearch import __version__
+from options_research_terminal import __version__
 
 PROVIDERS = ("cboe", "yfinance")
 DEFAULT_PROVIDER = "cboe"
@@ -40,7 +40,7 @@ CBOE_URL = "https://cdn-api.cboe.com/api/global/delayed_quotes/options/{symbol}.
 # The feed is meant for cboe.com pages: requests without this Referer get HTTP 403.
 CBOE_HEADERS = {
     "Referer": "https://www.cboe.com/",
-    "User-Agent": f"optionsresearch/{__version__}",
+    "User-Agent": f"options-research-terminal/{__version__}",
     "Accept": "application/json",
     "Accept-Encoding": "gzip",
 }
@@ -301,7 +301,7 @@ def fetch_yfinance(
         import yfinance as yf
     except ImportError as exc:
         raise FetchError(
-            'The yfinance provider needs the yfinance package: pip install "optionsresearch[yfinance]". '
+            "The yfinance provider needs the yfinance package: pip install yfinance. "
             "The default cboe provider needs nothing extra."
         ) from exc
 

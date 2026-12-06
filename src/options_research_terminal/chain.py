@@ -19,7 +19,7 @@ import pandas as pd
 from vollib.black_scholes_merton.greeks.analytical import delta, gamma, rho, theta, vega
 from vollib.black_scholes_merton.implied_volatility import implied_volatility
 
-from optionsresearch._utils import to_float
+from options_research_terminal._utils import to_float
 
 DEFAULT_RISK_FREE_RATE = 0.045
 DEFAULT_DIVIDEND_YIELD = 0.0
@@ -58,7 +58,7 @@ def enrich_chain(
 ) -> pd.DataFrame:
     """Filter a chain by days to expiry and open interest, then add pricing columns.
 
-    Expects the columns ``optionsresearch fetch`` writes (the same names OpenBB uses):
+    Expects the columns ``options-research-terminal fetch`` writes (the same names OpenBB uses):
     ``underlying_price``, ``strike``, ``dte``, ``option_type``, ``bid``, ``ask``,
     ``last_trade_price``, ``open_interest`` and optionally ``implied_volatility``.
 

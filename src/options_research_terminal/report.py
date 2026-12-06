@@ -6,7 +6,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from optionsresearch.structures import StructureFilters, liquid_legs
+from options_research_terminal.structures import StructureFilters, liquid_legs
 
 STRUCTURE_ORDER = [
     "call_debit_spread",
@@ -76,7 +76,7 @@ def build_report(
     """Return the report as Markdown.
 
     ``scored`` is an enriched chain with liquidity scores; ``structures`` is the output of
-    :func:`optionsresearch.structures.analyze_structures`. ``source_name`` is shown as the
+    :func:`options_research_terminal.structures.analyze_structures`. ``source_name`` is shown as the
     data source; pass a file name rather than a full path so reports do not reveal local paths.
     """
     filters = filters or StructureFilters()

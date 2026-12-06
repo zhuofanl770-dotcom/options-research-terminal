@@ -1,4 +1,4 @@
-# optionsresearch
+# Options Research Terminal
 
 [English](README.md)
 
@@ -29,8 +29,8 @@ Yahoo     IV、希腊字母    及档位          跨式、宽跨式、
 需要 Python 3.11 或更高版本，此外什么都不用装：不需要 API key、账号或编译器。
 
 ```bash
-git clone https://github.com/zhuofanl770-dotcom/optionsresearch.git
-cd optionsresearch
+git clone https://github.com/zhuofanl770-dotcom/options-research-terminal.git
+cd options-research-terminal
 python -m venv .venv
 source .venv/bin/activate      # Windows：.venv\Scripts\activate
 pip install .                  # 要用 Yahoo Finance 数据源：pip install ".[yfinance]"
@@ -43,7 +43,7 @@ pip install .                  # 要用 Yahoo Finance 数据源：pip install ".
 仓库自带一个虚构标的 `DEMO` 的合成期权链，可以离线跑通整个流程：
 
 ```bash
-optionsresearch run --chain-csv examples/sample_chain.csv
+options-research-terminal run --chain-csv examples/sample_chain.csv
 ```
 
 结果写入 `data/`、`reports/` 和 `visuals/`，这几个目录已被 git 忽略。用浏览器打开 `visuals/sample_chain_analyzed_dashboard.html` 即可查看仪表盘。
@@ -51,9 +51,9 @@ optionsresearch run --chain-csv examples/sample_chain.csv
 ## 实时数据
 
 ```bash
-optionsresearch run SPY --min-dte 7 --max-dte 60 --min-oi 10   # 默认数据源 Cboe
-optionsresearch run SPX                                         # 指数期权也可以
-optionsresearch run AAPL --provider yfinance                    # Yahoo Finance
+options-research-terminal run SPY --min-dte 7 --max-dte 60 --min-oi 10   # 默认数据源 Cboe
+options-research-terminal run SPX                                         # 指数期权也可以
+options-research-terminal run AAPL --provider yfinance                    # Yahoo Finance
 ```
 
 | `--provider` | 额外依赖 | 每个标的的请求数 | 说明 |
@@ -85,7 +85,7 @@ optionsresearch run AAPL --provider yfinance                    # Yahoo Finance
 | `report ANALYZED_CSV` | 分析后的期权链 | `reports/<文件名>_report.md` |
 | `dashboard ANALYZED_CSV` | 分析后的期权链，可选 `--structures-csv` | `visuals/<文件名>_dashboard.html` |
 
-运行 `optionsresearch <命令> --help` 查看全部参数。也可以在 Python 里直接调用：`enrich_chain`、`score_chain`、`analyze_structures`、`build_report` 和 `build_dashboard` 都以 pandas DataFrame 为输入。
+运行 `options-research-terminal <命令> --help` 查看全部参数。也可以在 Python 里直接调用：`enrich_chain`、`score_chain`、`analyze_structures`、`build_report` 和 `build_dashboard` 都以 pandas DataFrame 为输入。
 
 ## 计算方法
 
