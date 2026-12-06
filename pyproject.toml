@@ -38,6 +38,7 @@ Issues = "https://github.com/zhuofanl770-dotcom/options-research-terminal/issues
 
 [project.scripts]
 options-research-terminal = "options_research_terminal.cli:main"
+ort = "options_research_terminal.cli:main"
 
 [dependency-groups]
 dev = [

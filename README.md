@@ -1,6 +1,6 @@
 # Options Research Terminal
 
-[中文说明](README.zh-CN.md)
+[中文说明](https://github.com/zhuofanl770-dotcom/options-research-terminal/blob/main/README.zh-CN.md)
 
 A research pipeline for listed US equity and index options. It downloads a delayed option chain from Cboe or Yahoo Finance, adds implied volatility and Greeks, scores how tradable each contract is, generates candidate spreads, straddles, strangles and calendars, and writes a Markdown report and an interactive Plotly dashboard.
 
@@ -71,7 +71,7 @@ Set `--risk-free-rate` and `--dividend-yield` to suit the underlying. The defaul
 - **Proxy.** Set `HTTPS_PROXY` (for example `http://127.0.0.1:7890`) or pass `--proxy`. For Cboe, the system proxy on Windows and macOS is also used.
 - **Slow links.** Failed connections are retried twice with backoff; raise `--timeout` (seconds, default 30) if downloads stall.
 - **One source blocked.** Switch `--provider`. Yahoo Finance, for example, is generally unreachable from mainland China without a proxy.
-- **No access at all.** Any CSV with the [input columns](#how-the-numbers-are-computed) can be analyzed offline with `--chain-csv`, so you can download on one machine and analyze on another. Chains saved by OpenBB's `obb.derivatives.options.chains` use the same columns.
+- **No access at all.** Any CSV with the input columns listed under *How the numbers are computed* can be analyzed offline with `--chain-csv`, so you can download on one machine and analyze on another. Chains saved by OpenBB's `obb.derivatives.options.chains` use the same columns.
 - **Viewing dashboards offline.** Dashboards embed plotly.js by default (about 5 MB per file) and open without internet. `--plotly-js cdn` writes small files that load plotly.js from cdn.plot.ly instead.
 
 ## Commands
@@ -86,7 +86,7 @@ Set `--risk-free-rate` and `--dividend-yield` to suit the underlying. The defaul
 | `report ANALYZED_CSV` | Analyzed chain | `reports/<name>_report.md` |
 | `dashboard ANALYZED_CSV` | Analyzed chain, optionally `--structures-csv` | `visuals/<name>_dashboard.html` |
 
-Run `options-research-terminal <command> --help` to see every option. You can also call the library from Python: `enrich_chain`, `score_chain`, `analyze_structures`, `build_report` and `build_dashboard` all work on pandas DataFrames.
+`ort` is a shorter name for the same command, so `ort run SPY` works too. Run `options-research-terminal <command> --help` to see every option. You can also call the library from Python: `enrich_chain`, `score_chain`, `analyze_structures`, `build_report` and `build_dashboard` all work on pandas DataFrames.
 
 ## How the numbers are computed
 
@@ -127,4 +127,4 @@ The test suite runs offline against the synthetic chain and cross-checks vollib'
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/zhuofanl770-dotcom/options-research-terminal/blob/main/LICENSE)

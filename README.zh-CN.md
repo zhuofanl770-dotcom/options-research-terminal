@@ -85,7 +85,7 @@ options-research-terminal run AAPL --provider yfinance                    # Yaho
 | `report ANALYZED_CSV` | 分析后的期权链 | `reports/<文件名>_report.md` |
 | `dashboard ANALYZED_CSV` | 分析后的期权链，可选 `--structures-csv` | `visuals/<文件名>_dashboard.html` |
 
-运行 `options-research-terminal <命令> --help` 查看全部参数。也可以在 Python 里直接调用：`enrich_chain`、`score_chain`、`analyze_structures`、`build_report` 和 `build_dashboard` 都以 pandas DataFrame 为输入。
+`ort` 是同一个命令的简写，比如 `ort run SPY`。运行 `options-research-terminal <命令> --help` 查看全部参数。也可以在 Python 里直接调用：`enrich_chain`、`score_chain`、`analyze_structures`、`build_report` 和 `build_dashboard` 都以 pandas DataFrame 为输入。
 
 ## 计算方法
 
