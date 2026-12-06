@@ -32,6 +32,10 @@ dependencies = [
 [project.optional-dependencies]
 yfinance = ["yfinance>=1.0"]
 
+[project.urls]
+Homepage = "https://github.com/zhuofanl770-dotcom/optionsresearch"
+Issues = "https://github.com/zhuofanl770-dotcom/optionsresearch/issues"
+
 [project.scripts]
 optionsresearch = "optionsresearch.cli:main"
 

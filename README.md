@@ -30,7 +30,7 @@ Yahoo     IV, Greeks    and bucket     straddles,
 Requires Python 3.11 or newer. Nothing else: no API keys, accounts or compilers.
 
 ```bash
-git clone <repo-url> optionsresearch
+git clone https://github.com/zhuofanl770-dotcom/optionsresearch.git
 cd optionsresearch
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate

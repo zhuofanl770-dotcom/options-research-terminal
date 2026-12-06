@@ -29,7 +29,7 @@ Yahoo     IV、希腊字母    及档位          跨式、宽跨式、
 需要 Python 3.11 或更高版本，此外什么都不用装：不需要 API key、账号或编译器。
 
 ```bash
-git clone <repo-url> optionsresearch
+git clone https://github.com/zhuofanl770-dotcom/optionsresearch.git
 cd optionsresearch
 python -m venv .venv
 source .venv/bin/activate      # Windows：.venv\Scripts\activate
