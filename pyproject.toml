@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "optionsresearch"
+dynamic = ["version"]
+description = "Option-chain research pipeline: IV and Greeks, liquidity scoring, candidate spreads, Markdown reports and Plotly dashboards."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["options", "implied volatility", "greeks", "option chain", "cboe", "black-scholes"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "plotly>=5.20",
+    "vollib>=1.0.11",
+]
+
+[project.optional-dependencies]
+yfinance = ["yfinance>=1.0"]
+
+[project.scripts]
+optionsresearch = "optionsresearch.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "QuantLib>=1.34",
+]
+
+[tool.hatch.version]
+path = "src/optionsresearch/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/optionsresearch"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "scripts", "README.md", "README.zh-CN.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["_legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
